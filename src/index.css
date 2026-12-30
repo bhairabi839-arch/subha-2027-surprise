@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-plum-night: #1B0B17;
+  --color-burgundy-deep: #3B0F26;
+  --color-burgundy: #5E1730;
+  --color-burgundy-hover: #471024;
+  --color-rose-glow: #F4A5BE;
+  --color-rose-line: #E8CBD3;
+  --color-rose-muted: #7A4E5E;
+  --color-blush: #FBECEF;
+  --color-cream: #FDF7F2;
+  --color-paper: #FFFDFB;
+  --color-ink: #2E1A22;
+  --color-gold: #B8863B;
+  --color-gold-light: #E5C17B;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #FDF7F2;
+    color: #2E1A22;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B8863B;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle warm scrapbook paper grain and dot grid */
+.paper-canvas {
+  background-color: #FDF7F2;
+  background-image:
+    radial-gradient(rgba(94, 23, 48, 0.055) 0.9px, transparent 0.9px),
+    radial-gradient(circle at 15% 10%, rgba(244, 165, 190, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 25%, rgba(229, 193, 123, 0.12), transparent 40%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+}
+
+.blush-canvas {
+  background-color: #FBECEF;
+  background-image:
+    radial-gradient(rgba(184, 134, 59, 0.09) 0.9px, transparent 0.9px);
+  background-size: 26px 26px;
+}
+
+/* Lined stationery paper for the handwritten letter */
+.letter-paper {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 35px,
+    rgba(212, 165, 89, 0.22) 35px,
+    rgba(212, 165, 89, 0.22) 36px
+  );
+  background-position: 0 28px;
+}
+
+/* Polaroid elevation */
+.polaroid-frame {
+  background-color: #FFFDFB;
+  box-shadow:
+    0 10px 26px -10px rgba(46, 26, 34, 0.18),
+    0 2px 6px -2px rgba(46, 26, 34, 0.08);
+  border: 1px solid rgba(232, 203, 211, 0.75);
+}
+
+/* Subtle dark plum velvet backdrop for opening invitation */
+.invitation-backdrop {
+  background:
+    radial-gradient(ellipse 75% 55% at 50% 28%, rgba(138, 34, 78, 0.52), transparent 70%),
+    radial-gradient(circle at 20% 80%, rgba(229, 193, 123, 0.12), transparent 45%),
+    radial-gradient(circle at 82% 76%, rgba(244, 165, 190, 0.14), transparent 45%),
+    linear-gradient(165deg, #1B0B17 0%, #2C0C1F 48%, #160712 100%);
+}
+
+/* Gentle twinkle for invitation stars (compositor-only) */
+@keyframes starTwinkle {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.animate-twinkle {
+  animation: starTwinkle 3.8s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+/* Perspective helper for 3D envelope flap */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.pb-safe {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
